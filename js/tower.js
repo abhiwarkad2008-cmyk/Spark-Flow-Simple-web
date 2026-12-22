@@ -181,7 +181,7 @@
         floors.forEach((o, i) => { o.f.visible = o.shell.visible = true; o.inside.visible = i == n - 1 }); roof.visible = true; walls.forEach(w => w.scale.y = n ? 1.35 : 1);
         if (n) { const o = floors[n - 1]; o.inside.add(home); o.shell.traverse(m => { if (m.material === glass || m.material === lit) { swapped.push([m, m.material]); m.material = rail } }); Object.assign(me, { x: 1.1, z: .15 }); yaw = -2.2 } else { Object.assign(me, { x: 0, z: 3.6 }); yaw = Math.PI } pit = 0
     }
-    function startSim() { driving = false; vel = jy = vy = score = time = 0; coins.forEach(c => c.visible = false); car.visible = true; car.position.set(1.7, 0, 8.4); car.rotation.y = 0; pick(0); sim = true; found.clear(); level(0); Object.assign(me, { x: 0, z: 9.2 }); yaw = 0; tw.scale.y = 1; g.rotation.y = 0; box.classList.add('sim'); hud.hidden = false; play.hidden = true; cam.fov = 70; cam.near = .02; cam.updateProjectionMatrix(); el.focus() }
+    function startSim() { driving = false; vel = jy = vy = score = time = 0; coins.forEach(c => c.visible = false); car.visible = false; car.position.set(1.7, 0, 8.4); car.rotation.y = 0; pick(0); sim = true; found.clear(); level(0); Object.assign(me, { x: 0, z: 9.2 }); yaw = 0; tw.scale.y = 1; g.rotation.y = 0; box.classList.add('sim'); hud.hidden = false; play.hidden = true; cam.fov = 70; cam.near = .02; cam.updateProjectionMatrix(); el.focus() }
     function stop() { if (!sim) return; sim = false; man.visible = car.visible = false; coins.forEach(c => c.visible = false); level(0); walls.forEach(w => w.scale.y = 1); box.classList.remove('sim'); hud.hidden = true; cam.fov = 35; cam.near = .1; cam.updateProjectionMatrix(); rot = .6; pick(0) }
     function setFull(on) { box.classList.toggle('fs', on); playBtn(); $('#full').textContent = on ? 'Exit full screen' : 'Full screen'; if (on) box.requestFullscreen?.().catch(() => { }); else { stop(); if (document.fullscreenElement) document.exitFullscreen() } size() }
     $('#full').onclick = () => setFull(!box.classList.contains('fs'));
@@ -189,7 +189,7 @@
     addEventListener('hashchange', () => setFull(false));
     play.onclick = () => { const n = sel; setFull(true); startSim(); if (n) level(n); el.focus() }; q('#quit').onclick = () => setFull(false); q('#lift').onchange = e => { level(+e.target.value); el.focus() };
     hud.querySelectorAll('[data-k]').forEach(b => { b.onpointerdown = e => { keys[b.dataset.k] = 1; b.setPointerCapture(e.pointerId) }; b.onpointerup = b.onpointercancel = () => keys[b.dataset.k] = 0 });
-    const map = { w: 'w', a: 'a', s: 's', d: 'd', arrowup: 'w', arrowdown: 's', arrowleft: 'q', arrowright: 'e', q: 'q', e: 'e', ' ': 'j', shift: 'r' };
+    const map = { w: 'w', a: 'a', s: 's', d: 'd', arrowup: 'w', arrowdown: 's', arrowleft: 'q', arrowright: 'e', q: 'q', e: 'e', };
     addEventListener('keydown', e => { if (!sim) return; if (e.key == 'Escape') return setFull(false); const k = map[e.key.toLowerCase()]; if (k) { keys[k] = 1; e.preventDefault() } });
     addEventListener('keyup', e => { const k = map[e.key.toLowerCase()]; if (k) keys[k] = 0 });
     addEventListener('blur', () => { for (const k in keys) keys[k] = 0 });
@@ -204,7 +204,7 @@
     const limbs = [limb(.06, .16, dark, -.037, .16), limb(.06, .16, dark, .037, .16), limb(.045, .15, skin, -.095, .3), limb(.045, .15, skin, .095, .3)];
     const car = grp(); add(B(.9, .18, .45), red, 0, 0, 0, car); add(B(.45, .16, .4), glass, -.06, .16, 0, car); for (const x of [-.3, .3]) for (const z of [-.23, .23]) add(C(.1, .06), dark, x, -.08, z, car).rotation.x = 1.5708; car.visible = false;
     const gold = M(0xffc21c, { metalness: .8, roughness: .25, emissive: 0x553300 }), coins = [[0, 8.2], [3, 8], [-3, 8], [8.4, 2], [-8.4, 2], [8.4, -3], [-8.4, -3], [0, -8.5], [0, 5.8], [5.5, 0], [-5.5, 0], [0, -4.5]].map(([x, z]) => { const o = add(C(.1, .025), gold, x, .05, z, g); o.rotation.x = 1.5708; o.visible = false; return o });
-    const act = document.createElement('div'); act.className = 'acts'; act.innerHTML = '<button data-k="j">Jump</button><button data-k="r">Run</button><button id="view">Camera</button><button id="drive">Car</button>';
+    const act = document.createElement('div'); act.className = 'acts'; act.innerHTML = '<button id="view">Camera</button>';
     const mm = document.createElement('canvas'); mm.width = mm.height = 130; mm.className = 'map'; hud.append(act, mm); const mc = mm.getContext('2d');
     let fp = true, driving = false, vel = 0, jy = 0, vy = 0, phase = 0, score = 0, time = 0;
     function toggleCar() { if (floor) return; if (driving) { driving = false; vel = 0; const x = me.x + Math.cos(yaw) * .5, z = me.z - Math.sin(yaw) * .5; if (free(x, z)) { me.x = x; me.z = z } } else if (Math.hypot(me.x - car.position.x, me.z - car.position.z) < 1) { driving = true; me.x = car.position.x; me.z = car.position.z; yaw = car.rotation.y - 1.5708; jy = vy = 0 } }
@@ -221,7 +221,7 @@
     el.addEventListener('wheel', e => { if (sim) { e.preventDefault(); setZoom(zoom + Math.sign(e.deltaY) * .1) } }, { passive: false });
     function pad() {
         const p = [...(navigator.getGamepads?.() || [])].find(Boolean); if (!p) return { x: 0, y: 0, lx: 0, ly: 0 }; const z = v => Math.abs(v || 0) > .15 ? v : 0, on = i => !!p.buttons[i]?.pressed, hit = i => on(i) && !prev[i];
-        if (hit(1)) toggleCar(); if (hit(3)) fp = !fp; prev = p.buttons.map(b => b.pressed); return { x: z(p.axes[0]), y: z(p.axes[1]), lx: z(p.axes[2]), ly: z(p.axes[3]), jump: on(0), run: on(5) || on(7) }
+        if (hit(3)) fp = !fp; prev = p.buttons.map(b => b.pressed); return { x: z(p.axes[0]), y: z(p.axes[1]), lx: z(p.axes[2]), ly: z(p.axes[3]), jump: false, run: false }
     }
     function step(dt) {
         const gp = pad(), clamp = v => Math.max(-1, Math.min(1, v)); time += dt; const f = clamp((keys.w || 0) - (keys.s || 0) - L.y - gp.y), r = clamp((keys.d || 0) - (keys.a || 0) + L.x + gp.x), run = keys.r || gp.run; yaw -= (Rt.x + gp.lx) * dt * 1.6; pit = Math.max(-.7, Math.min(.7, pit - (Rt.y + gp.ly) * dt * 1.1)); let dx, dz;
@@ -236,20 +236,20 @@
         const near = !floor && Math.hypot(me.x, me.z - 7.35) < 2.2; leaves.forEach(([l, m]) => l.rotation.y += ((near ? -m * 1.5 : 0) - l.rotation.y) * .06);
         coins.forEach(c => { c.rotation.z += dt * 3; if (!floor && c.visible && Math.hypot(me.x - c.position.x, me.z - c.position.z) < .4) { c.visible = false; score += 10 } });
         goals.forEach(([n, in_, x, z]) => { if (!!floor == !!in_ && !found.has(n) && Math.hypot(Math.abs(me.x) - x, me.z - z) < (in_ ? .55 : 1)) { found.add(n); score += 50 } });
-        const left = goals.filter(x => !found.has(x[0])).map(x => x[0]), close = !floor && !driving && Math.hypot(me.x - car.position.x, me.z - car.position.z) < 1;
+        const left = goals.filter(x => !found.has(x[0])).map(x => x[0]), close = false && Math.hypot(me.x - car.position.x, me.z - car.position.z) < 1;
         q('#score').textContent = `Score ${score} | Time ${Math.floor(time)}s | Found ${found.size}/${goals.length}`;
         q('#hint').textContent = ' ' + (driving ? 'Driving. Press F to get out.' : close ? 'Press F or tap Car to drive.' : left.length ? `Find: ${left.join(', ')}.` : 'Mission complete!');
         const fov = first ? Math.round(70 * zoom) : 70; if (cam.fov !== Math.min(95, fov)) { cam.fov = Math.min(95, fov); cam.updateProjectionMatrix() } if (first) { cam.position.set(me.x, base + .33 + jy, me.z); cam.rotation.set(pit, yaw, 0, 'YXZ') } else { const D = (driving ? 2.2 : 1.1) * zoom; cam.position.set(me.x + Math.sin(yaw) * D, base + (driving ? 1.2 : .75) + jy - pit, me.z + Math.cos(yaw) * D); cam.lookAt(me.x, base + .35 + jy, me.z) }
         R.render(sc, cam);
         const k = floor ? 28 : 6, P2 = (x, z) => [65 + x * k, 65 + z * k], rect = (x, z, w, h, c) => { mc.fillStyle = c; mc.fillRect(...P2(x, z), w * k, h * k) }, dot = (x, z, rr, c) => { mc.fillStyle = c; mc.beginPath(); mc.arc(...P2(x, z), rr, 0, 7); mc.fill() };
         mc.fillStyle = '#0b2f73'; mc.fillRect(0, 0, 130, 130);
-        if (floor) { rect(-2.1, -1.5, 4.2, 3, '#dde9ff'); rect(-.3, -.4, .6, .8, '#8a7a66') } else { dot(0, 0, 10 * k, '#55627d'); dot(0, 0, 7.45 * k, '#9fceaa'); rect(-3.1, -2.5, 6.2, 5, '#fff'); rect(-1.2, 7.2, 2.4, .4, '#1456ff'); coins.forEach(c => c.visible && dot(c.position.x, c.position.z, 2.5, '#ffc21c')); if (!driving) dot(car.position.x, car.position.z, 4, '#e2574c') }
+        if (floor) { rect(-2.1, -1.5, 4.2, 3, '#dde9ff'); rect(-.3, -.4, .6, .8, '#8a7a66') } else { dot(0, 0, 10 * k, '#55627d'); dot(0, 0, 7.45 * k, '#9fceaa'); rect(-3.1, -2.5, 6.2, 5, '#fff'); rect(-1.2, 7.2, 2.4, .4, '#1456ff'); coins.forEach(c => c.visible && dot(c.position.x, c.position.z, 2.5, '#ffc21c')); }
         mc.save(); mc.translate(...P2(me.x, me.z)); mc.rotate(-yaw); mc.fillStyle = '#ff2d55'; mc.beginPath(); mc.moveTo(0, -8); mc.lineTo(5, 5); mc.lineTo(-5, 5); mc.fill(); mc.restore()
     }
     const go3d = document.createElement('button'); go3d.className = 'simbtn'; go3d.textContent = 'Simulation mode'; $('#info').after(go3d); go3d.onclick = () => { setFull(true); startSim() };
     $('#simstart').onclick = () => go3d.click();
-    q('#view').onclick = () => fp = !fp; q('#drive').onclick = toggleCar;
-    addEventListener('keydown', e => { if (!sim || e.repeat) return; const k = e.key.toLowerCase(); if (k == 'f') toggleCar(); if (k == 'v') fp = !fp });
+    q('#view').onclick = () => fp = !fp;
+    addEventListener('keydown', e => { if (!sim || e.repeat) return; const k = e.key.toLowerCase(); if (k == 'v') fp = !fp });
     (function loop(now = 0) {
         requestAnimationFrame(loop); const dt = Math.min((now - last) / 1000, .05); last = now; if ($('#hero').hidden) return; if (sim) return step(dt);
         start ??= now; tw.scale.y = calm ? 1 : Math.max(.01, 1 - Math.pow(1 - Math.min((now - start) / 1800, 1), 3));
