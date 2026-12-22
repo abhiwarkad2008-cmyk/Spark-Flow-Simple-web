@@ -247,7 +247,7 @@
         if (floor) { rect(-2.1, -1.5, 4.2, 3, '#dde9ff'); rect(-.3, -.4, .6, .8, '#8a7a66') } else { dot(0, 0, 10 * k, '#55627d'); dot(0, 0, 7.45 * k, '#9fceaa'); rect(-3.1, -2.5, 6.2, 5, '#fff'); rect(-1.2, 7.2, 2.4, .4, '#1456ff'); coins.forEach(c => c.visible && dot(c.position.x, c.position.z, 2.5, '#ffc21c')); if (!driving) dot(car.position.x, car.position.z, 4, '#e2574c') }
         mc.save(); mc.translate(...P2(me.x, me.z)); mc.rotate(-yaw); mc.fillStyle = '#ff2d55'; mc.beginPath(); mc.moveTo(0, -8); mc.lineTo(5, 5); mc.lineTo(-5, 5); mc.fill(); mc.restore()
     }
-    const go3d = document.createElement('button'); go3d.className = 'simbtn'; go3d.textContent = '🎮 Simulation mode'; $('#info').after(go3d); go3d.onclick = () => { setFull(true); startSim() };
+    const go3d = document.createElement('button'); go3d.className = 'simbtn'; go3d.textContent = ' Simulation mode'; $('#info').after(go3d); go3d.onclick = () => { setFull(true); startSim() };
     $('#simstart').onclick = () => go3d.click();
     q('#view').onclick = () => fp = !fp; q('#drive').onclick = toggleCar;
     addEventListener('keydown', e => { if (!sim || e.repeat) return; const k = e.key.toLowerCase(); if (k == 'f') toggleCar(); if (k == 'v') fp = !fp });
