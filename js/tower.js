@@ -232,6 +232,7 @@
         mc.save(); mc.translate(...P2(me.x, me.z)); mc.rotate(-yaw); mc.fillStyle = '#ff2d55'; mc.beginPath(); mc.moveTo(0, -8); mc.lineTo(5, 5); mc.lineTo(-5, 5); mc.fill(); mc.restore()
     }
     const go3d = document.createElement('button'); go3d.className = 'simbtn'; go3d.textContent = '🎮 Simulation mode'; $('#info').after(go3d); go3d.onclick = () => { setFull(true); startSim() };
+    $('#simstart').onclick = () => go3d.click();
     q('#view').onclick = () => fp = !fp; q('#drive').onclick = toggleCar;
     addEventListener('keydown', e => { if (!sim || e.repeat) return; const k = e.key.toLowerCase(); if (k == 'f') toggleCar(); if (k == 'v') fp = !fp });
     (function loop(now = 0) {

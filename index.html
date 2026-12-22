@@ -1,49 +1,79 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SparkFlow | Real Estate. Reimagined with AI.</title>
-<meta name="description" content="SparkFlow is a Pune-based AI real estate technology and creative growth studio.">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Poppins:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="icon" href="assets/logo.png">
-<link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>SparkFlow | Real Estate. Reimagined with AI.</title>
+    <meta name="description" content="SparkFlow is a Pune-based AI real estate technology and creative growth studio.">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Poppins:wght@600&family=Inter:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="icon" href="assets/logo.png">
+    <link rel="stylesheet" href="css/style.css?v=3">
 
 </head>
+
 <body>
-<header><nav class="w">
-<a class="logo" href="#home"><img src="assets/logo.png" alt="">Spark<b>Flow</b></a>
-<div id="menu"></div>
-<button class="btn o" id="burger" aria-label="Open menu">☰</button>
-</nav></header>
+    <header>
+        <nav class="w">
+            <a class="logo" href="#home"><img src="assets/logo.png" alt="">Spark<b>Flow</b></a>
+            <div id="menu"></div>
+            <button class="btn o" id="burger" aria-label="Open menu">☰</button>
+        </nav>
+    </header>
 
-<main>
-<div id="hero" class="w hero">
-<div>
-<p>AI-powered real estate technology, Pune</p>
-<h1>Real Estate.<br>Reimagined<br>with AI.</h1>
-<p class="lead">We build intelligent AI systems, digital experiences and automation infrastructure that transform how real estate businesses attract, engage and convert customers.</p>
-<div class="row"><a class="btn" href="#contact">Build with SparkFlow</a><a class="btn o" href="#solutions">Explore what we do</a></div>
-</div>
-<div id="box">
-<div class="cap">Strategy meets scroll-stopping creative<br><small>Conceptual tower. Drag to rotate. Click a floor to inspect it.</small></div>
-<div id="hots"></div>
-<div class="panel"><div id="info" aria-live="polite">Select a blue point to see how AI works across a project.</div>
-<button id="spin" aria-pressed="true">Pause 360°</button><button id="day">Evening view</button><button data-z="-3">Zoom in</button><button data-z="3">Zoom out</button><button id="reset">Reset</button><span id="tabs"></span></div>
-</div>
-</div>
-<div id="page"></div>
-</main>
+    <main>
+        <div id="hero" class="w hero">
+            <div>
+                <p>AI-powered real estate technology, Pune</p>
+                <h1>Real Estate.<br>Reimagined<br>with AI.</h1>
+                <p class="lead">We build intelligent AI systems, digital experiences and automation infrastructure that
+                    transform how real estate businesses attract, engage and convert customers.</p>
+                <div class="row"><a class="btn" href="#contact">Build with SparkFlow</a><a class="btn o"
+                        href="#solutions">Explore what we do</a><button class="btn" id="simstart"
+                        style="background:#0b2f73;border-color:#0b2f73">🎮 Simulation mode</button></div>
+            </div>
+            <div id="box">
+                <div class="cap">Strategy meets scroll-stopping creative<br><small>Conceptual tower. Drag to rotate.
+                        Click a floor to inspect it.</small></div>
+                <div id="hots"></div>
+                <div class="panel">
+                    <div id="info" aria-live="polite">Select a blue point to see how AI works across a project.</div>
+                    <button id="spin" aria-pressed="true">Pause 360°</button><button id="day">Evening
+                        view</button><button data-z="-3">Zoom in</button><button data-z="3">Zoom out</button><button
+                        id="reset">Reset</button><span id="tabs"></span>
+                </div>
+            </div>
+        </div>
+        <div id="page"></div>
+    </main>
 
-<footer><div class="w grid">
-<div><h3 class="logo"><img src="assets/logo.png" alt="">SparkFlow</h3><p>Intelligence, automation and creativity for property businesses.</p></div>
-<div id="fs"><h3>Solutions</h3></div>
-<div><h3>Company</h3><a href="#about">About</a><a href="#work">Our work</a><a href="#insights">Insights</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a></div>
-<div><h3>Contact</h3><a href="mailto:sparkflowai01@gmail.com">sparkflowai01@gmail.com</a><a href="tel:+917498862507">+91 74988 62507</a><a href="https://wa.me/917498862507">WhatsApp</a><p>Pune, Maharashtra</p></div>
-</div><p class="w" style="margin-top:32px">© 2026 SparkFlow</p></footer>
+    <footer>
+        <div class="w grid">
+            <div>
+                <h3 class="logo"><img src="assets/logo.png" alt="">SparkFlow</h3>
+                <p>Intelligence, automation and creativity for property businesses.</p>
+            </div>
+            <div id="fs">
+                <h3>Solutions</h3>
+            </div>
+            <div>
+                <h3>Company</h3><a href="#about">About</a><a href="#work">Our work</a><a href="#insights">Insights</a><a
+                    href="#privacy">Privacy</a><a href="#terms">Terms</a>
+            </div>
+            <div>
+                <h3>Contact</h3><a href="mailto:sparkflowai01@gmail.com">sparkflowai01@gmail.com</a><a
+                    href="tel:+917498862507">+91 74988 62507</a><a href="https://wa.me/917498862507">WhatsApp</a>
+                <p>Pune, Maharashtra</p>
+            </div>
+        </div>
+        <p class="w" style="margin-top:32px">© 2026 SparkFlow</p>
+    </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="js/main.js"></script>
-<script src="js/tower.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/main.js?v=3"></script>
+    <script src="js/tower.js?v=3"></script>
 </body>
+
 </html>
