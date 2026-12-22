@@ -630,3 +630,61 @@ a.card:hover {
     touch-action: none;
     user-select: none
 }
+
+.play {
+    font-size: 18px;
+    padding: 14px 26px;
+    box-shadow: 0 8px 24px #0006;
+    white-space: nowrap
+}
+
+.pad {
+    display: none
+}
+
+.stick {
+    position: absolute;
+    bottom: 70px;
+    width: 104px;
+    height: 104px;
+    border-radius: 50%;
+    background: #0b2f7388;
+    border: 2px solid #fff;
+    touch-action: none;
+    user-select: none;
+    cursor: pointer
+}
+
+.stick i {
+    position: absolute;
+    left: 30px;
+    top: 30px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #fff;
+    pointer-events: none
+}
+
+.stick::after {
+    content: attr(data-label);
+    position: absolute;
+    top: -22px;
+    width: 100%;
+    text-align: center;
+    color: #fff;
+    font: 600 12px Inter, sans-serif;
+    text-shadow: 0 1px 3px #000
+}
+
+.stick.left {
+    left: 16px
+}
+
+.stick.right {
+    right: 16px
+}
+
+.acts {
+    bottom: 204px
+}
