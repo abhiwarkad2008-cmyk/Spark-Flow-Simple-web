@@ -594,3 +594,39 @@ a.card:hover {
 #box.eve .panel {
     color: #142447
 }
+
+.panel .simbtn {
+    display: block;
+    width: 100%;
+    background: #1456ff;
+    color: #fff;
+    font-size: 15px;
+    padding: 10px
+}
+
+.map {
+    position: absolute;
+    right: 12px;
+    top: 96px;
+    width: 110px;
+    height: 110px;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    pointer-events: none;
+    display: block
+}
+
+#box.sim canvas.map {
+    touch-action: auto
+}
+
+.acts {
+    position: absolute;
+    right: 12px;
+    bottom: 70px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    touch-action: none;
+    user-select: none
+}
