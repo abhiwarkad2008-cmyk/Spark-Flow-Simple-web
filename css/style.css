@@ -498,3 +498,99 @@ a.card:hover {
     height: 100%;
     border-radius: 0
 }
+
+#box.fs {
+    position: fixed;
+    inset: 0;
+    height: 100%;
+    z-index: 99;
+    border-radius: 0
+}
+
+#box.sim .cap,
+#box.sim .panel,
+#box.sim #hots {
+    display: none
+}
+
+#box.sim canvas {
+    touch-action: none
+}
+
+.play {
+    position: absolute;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2
+}
+
+.play,
+.hud button,
+.hud select {
+    width: auto;
+    margin: 0;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 8px;
+    background: #1456ff;
+    color: #fff;
+    font: 600 15px Inter, sans-serif;
+    cursor: pointer
+}
+
+.hud .top,
+.hud .tools {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    top: 12px;
+    background: #0b2f73d9;
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 10px
+}
+
+.hud .tools {
+    top: auto;
+    bottom: 12px;
+    left: auto;
+    background: none;
+    padding: 0;
+    display: flex;
+    gap: 8px
+}
+
+.pad {
+    position: absolute;
+    left: 12px;
+    bottom: 70px;
+    display: grid;
+    grid-template-columns: repeat(3, 52px);
+    gap: 6px;
+    touch-action: none;
+    user-select: none
+}
+
+.pad [data-k=w] {
+    grid-column: 2
+}
+
+.pad [data-k=a] {
+    grid-column: 1
+}
+
+#box:not(.fs) {
+    height: 760px
+}
+
+.panel {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 0
+}
+
+#box.eve .panel {
+    color: #142447
+}
