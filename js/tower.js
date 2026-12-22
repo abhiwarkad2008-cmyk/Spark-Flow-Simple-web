@@ -101,14 +101,13 @@
     for (const x of [-2.2, 2.2]) { add(B(.8, .07, .25), wood, x, 0, 5.4, g); add(B(.8, .2, .05), wood, x, .15, 5.55, g); for (const e of [-.3, .3]) add(B(.05, .18, .2), frame, x + e, -.11, 5.4, g) }
     add(C(.9, .16), marble, 0, -.14, 4.6, g); add(C(.7, .17), water, 0, -.12, 4.6, g); add(C(.08, .6), marble, 0, .2, 4.6, g); add(C(.28, .06), marble, 0, .5, 4.6, g);
     for (let i = 0; i < 60; i++) { const x = (i % 2 ? 1 : -1) * (2.9 + (i % 5) * .12), z = 2.9 + (i % 12) * .2; add(bush, i % 3 ? red : cush, x, -.14, z, g).scale.setScalar(.45) }
-    for (const [x, z, m] of [[1, 5.6, fabric], [-1.2, 6.2, red], [3.5, -2.8, cush], [-3, 1, fabric], [.8, 8.2, rug]]) { add(C(.07, .24, .05), m, x, .04, z, g); add(bush, skin, x, .23, z, g).scale.setScalar(.6); for (const e of [-.03, .03]) add(C(.02, .14), dark, x + e, -.14, z, g) }
     for (let i = 0; i < 7; i++)add(B(.14, .02, 1.3), white, -.9 + i * .3, -.24, 8.6, g);
     const H = [['AI Lead Intelligence', 'Scores and sorts new enquiries.', 2.3, 10.5], ['Automated Follow-ups', 'Sends timely messages and reminders.', -2.3, 8.4], ['Smart CRM', 'Keeps every lead and owner in one place.', 2.3, 6.3], ['Property Engagement', 'Lets buyers explore the project online.', -2.3, 4.2], ['Sales Intelligence', 'Shows which sources lead to site visits.', 2.3, 2]];
     const hot = H.map(h => { const b = document.createElement('button'); b.className = 'hot'; b.setAttribute('aria-label', h[0]); b.onclick = () => $('#info').innerHTML = `<b>${h[0]}:</b> ${h[1]}`; $('#hots').append(b); return b });
     const bar = document.createElement('div'); bar.innerHTML = `<button id="down">Floor down</button><select id="fl" aria-label="Choose floor" style="width:auto;padding:4px;margin:6px 4px 0 0"><option value="0">Full tower</option>${floors.map((_, i) => `<option value="${i + 1}">Floor ${i + 1}</option>`).join('')}</select><button id="up">Floor up</button><button id="top">Top view</button>`; $('#info').after(bar);
     let sel = 0, rot = .6, tilt = .3, dist = 34, drag = null, moved = 0, px = 0, py = 0, eve = false, spin = !matchMedia('(prefers-reduced-motion:reduce)').matches;
     const calm = !spin, sb = $('#spin'), label = () => { sb.textContent = spin ? 'Pause 360°' : 'Play 360°'; sb.setAttribute('aria-pressed', spin) };
-    function playBtn() { const b = box.querySelector('.play'); if (!b) return; b.hidden = box.classList.contains('sim') || !(sel || box.classList.contains('fs')); b.textContent = sel ? `▶ Play simulator on floor ${sel}` : '▶ Play simulator' }
+    function playBtn() { const b = box.querySelector('.play'); if (!b) return; b.hidden = box.classList.contains('sim') || !(sel || box.classList.contains('fs')); b.textContent = sel ? `Play simulator on floor ${sel}` : 'Play simulator' }
     function pick(n) {
         focus = null; plan = false; const gs = $('#go'); if (gs) gs.value = ''; sel = Math.max(0, Math.min(16, n)); $('#fl').value = sel;
         floors.forEach((o, i) => { o.f.visible = !sel || i < sel; const open = i == sel - 1; if (open) o.inside.add(home); o.shell.visible = !open; o.inside.visible = open }); roof.visible = !sel;
@@ -182,7 +181,7 @@
         floors.forEach((o, i) => { o.f.visible = o.shell.visible = true; o.inside.visible = i == n - 1 }); roof.visible = true; walls.forEach(w => w.scale.y = n ? 1.35 : 1);
         if (n) { const o = floors[n - 1]; o.inside.add(home); o.shell.traverse(m => { if (m.material === glass || m.material === lit) { swapped.push([m, m.material]); m.material = rail } }); Object.assign(me, { x: 1.1, z: .15 }); yaw = -2.2 } else { Object.assign(me, { x: 0, z: 3.6 }); yaw = Math.PI } pit = 0
     }
-    function startSim() { driving = false; vel = jy = vy = score = time = 0; coins.forEach(c => c.visible = true); car.visible = true; car.position.set(1.7, 0, 8.4); car.rotation.y = 0; pick(0); sim = true; found.clear(); level(0); Object.assign(me, { x: 0, z: 9.2 }); yaw = 0; tw.scale.y = 1; g.rotation.y = 0; box.classList.add('sim'); hud.hidden = false; play.hidden = true; cam.fov = 70; cam.near = .02; cam.updateProjectionMatrix(); el.focus() }
+    function startSim() { driving = false; vel = jy = vy = score = time = 0; coins.forEach(c => c.visible = false); car.visible = true; car.position.set(1.7, 0, 8.4); car.rotation.y = 0; pick(0); sim = true; found.clear(); level(0); Object.assign(me, { x: 0, z: 9.2 }); yaw = 0; tw.scale.y = 1; g.rotation.y = 0; box.classList.add('sim'); hud.hidden = false; play.hidden = true; cam.fov = 70; cam.near = .02; cam.updateProjectionMatrix(); el.focus() }
     function stop() { if (!sim) return; sim = false; man.visible = car.visible = false; coins.forEach(c => c.visible = false); level(0); walls.forEach(w => w.scale.y = 1); box.classList.remove('sim'); hud.hidden = true; cam.fov = 35; cam.near = .1; cam.updateProjectionMatrix(); rot = .6; pick(0) }
     function setFull(on) { box.classList.toggle('fs', on); playBtn(); $('#full').textContent = on ? 'Exit full screen' : 'Full screen'; if (on) box.requestFullscreen?.().catch(() => { }); else { stop(); if (document.fullscreenElement) document.exitFullscreen() } size() }
     $('#full').onclick = () => setFull(!box.classList.contains('fs'));
@@ -207,7 +206,7 @@
     const gold = M(0xffc21c, { metalness: .8, roughness: .25, emissive: 0x553300 }), coins = [[0, 8.2], [3, 8], [-3, 8], [8.4, 2], [-8.4, 2], [8.4, -3], [-8.4, -3], [0, -8.5], [0, 5.8], [5.5, 0], [-5.5, 0], [0, -4.5]].map(([x, z]) => { const o = add(C(.1, .025), gold, x, .05, z, g); o.rotation.x = 1.5708; o.visible = false; return o });
     const act = document.createElement('div'); act.className = 'acts'; act.innerHTML = '<button data-k="j">Jump</button><button data-k="r">Run</button><button id="view">Camera</button><button id="drive">Car</button>';
     const mm = document.createElement('canvas'); mm.width = mm.height = 130; mm.className = 'map'; hud.append(act, mm); const mc = mm.getContext('2d');
-    let fp = false, driving = false, vel = 0, jy = 0, vy = 0, phase = 0, score = 0, time = 0;
+    let fp = true, driving = false, vel = 0, jy = 0, vy = 0, phase = 0, score = 0, time = 0;
     function toggleCar() { if (floor) return; if (driving) { driving = false; vel = 0; const x = me.x + Math.cos(yaw) * .5, z = me.z - Math.sin(yaw) * .5; if (free(x, z)) { me.x = x; me.z = z } } else if (Math.hypot(me.x - car.position.x, me.z - car.position.z) < 1) { driving = true; me.x = car.position.x; me.z = car.position.z; yaw = car.rotation.y - 1.5708; jy = vy = 0 } }
     const stick = (cls, label) => {
         const base = document.createElement('div'), knob = document.createElement('i'), v = { x: 0, y: 0 }; base.className = 'stick ' + cls; base.setAttribute('aria-label', label); base.dataset.label = label; base.append(knob); hud.append(base);
@@ -232,7 +231,7 @@
         if (!floor && !driving && Math.abs(me.x) < .8 && me.z > 0 && me.z < 2.75) level(1);
         if ((keys.j || gp.jump) && !jy && !driving) vy = floor ? .6 : 1.5; vy -= 4 * dt; jy = Math.max(0, Math.min(floor ? .07 : 1, jy + vy * dt)); if (!jy) vy = 0;
         const base = floor ? floors[floor - 1].y - .215 : -.2, first = !driving && (fp || !!floor);
-        man.visible = !driving && !first; man.position.set(me.x, base + jy, me.z); man.rotation.y = yaw; phase += (f || r) ? dt * (run ? 16 : 10) : 0; const sw = (f || r) ? Math.sin(phase) * .6 : 0; limbs.forEach((l, i) => l.rotation.x = (i == 0 || i == 3 ? sw : -sw));
+        man.visible = false; man.position.set(me.x, base + jy, me.z); man.rotation.y = yaw; phase += (f || r) ? dt * (run ? 16 : 10) : 0; const sw = (f || r) ? Math.sin(phase) * .6 : 0; limbs.forEach((l, i) => l.rotation.x = (i == 0 || i == 3 ? sw : -sw));
         if (driving) { car.position.set(me.x, 0, me.z); car.rotation.y = yaw + 1.5708 }
         const near = !floor && Math.hypot(me.x, me.z - 7.35) < 2.2; leaves.forEach(([l, m]) => l.rotation.y += ((near ? -m * 1.5 : 0) - l.rotation.y) * .06);
         coins.forEach(c => { c.rotation.z += dt * 3; if (!floor && c.visible && Math.hypot(me.x - c.position.x, me.z - c.position.z) < .4) { c.visible = false; score += 10 } });
@@ -247,7 +246,7 @@
         if (floor) { rect(-2.1, -1.5, 4.2, 3, '#dde9ff'); rect(-.3, -.4, .6, .8, '#8a7a66') } else { dot(0, 0, 10 * k, '#55627d'); dot(0, 0, 7.45 * k, '#9fceaa'); rect(-3.1, -2.5, 6.2, 5, '#fff'); rect(-1.2, 7.2, 2.4, .4, '#1456ff'); coins.forEach(c => c.visible && dot(c.position.x, c.position.z, 2.5, '#ffc21c')); if (!driving) dot(car.position.x, car.position.z, 4, '#e2574c') }
         mc.save(); mc.translate(...P2(me.x, me.z)); mc.rotate(-yaw); mc.fillStyle = '#ff2d55'; mc.beginPath(); mc.moveTo(0, -8); mc.lineTo(5, 5); mc.lineTo(-5, 5); mc.fill(); mc.restore()
     }
-    const go3d = document.createElement('button'); go3d.className = 'simbtn'; go3d.textContent = ' Simulation mode'; $('#info').after(go3d); go3d.onclick = () => { setFull(true); startSim() };
+    const go3d = document.createElement('button'); go3d.className = 'simbtn'; go3d.textContent = 'Simulation mode'; $('#info').after(go3d); go3d.onclick = () => { setFull(true); startSim() };
     $('#simstart').onclick = () => go3d.click();
     q('#view').onclick = () => fp = !fp; q('#drive').onclick = toggleCar;
     addEventListener('keydown', e => { if (!sim || e.repeat) return; const k = e.key.toLowerCase(); if (k == 'f') toggleCar(); if (k == 'v') fp = !fp });
